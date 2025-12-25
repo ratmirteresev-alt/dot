@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dota 2 - Легендарная MOBA игра</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Базовые стили и сброс */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #0c0c0c;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Общие стили для секций */
+        section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #d1363a;
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 60px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #d1363a;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid #d1363a;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: #d1363a;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(209, 54, 58, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: #d1363a;
+        }
+        
+        .btn-outline:hover {
+            background-color: #d1363a;
+            color: white;
+        }
+        
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: rgba(12, 12, 12, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #d1363a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 40px;
+        }
+        
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #d1363a;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #d1363a;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: white;
+            text-shadow: 0 0 15px rgba(209, 54, 58, 0.7);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+        
+        /* Особенности игры */
+        .features-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background-color: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            width: 350px;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            border-color: #d1363a;
+            box-shadow: 0 15px 30px rgba(209, 54, 58, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #d1363a;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f0f0f0;
+        }
+        
+        /* Герои */
+        .heroes-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin-top: 30px;
+        }
+        
+        .hero-card {
+            background-color: rgba(40, 40, 40, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 350px;
+            transition: all 0.3s ease;
+            border: 1px solid #444;
+        }
+        
+        .hero-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(209, 54, 58, 0.2);
+            border-color: #d1363a;
+        }
+        
+        .hero-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-info {
+            padding: 25px;
+        }
+        
+        .hero-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #f0f0f0;
+        }
+        
+        .hero-role {
+            color: #d1363a;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: rgba(209, 54, 58, 0.1);
+            border-radius: 20px;
+        }
+        
+        /* Турниры */
+        .tournaments-container {
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 40px;
+        }
+        
+        .tournament-card {
+            background-color: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #d1363a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .tournament-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tournament-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .tournament-date {
+            color: #d1363a;
+            font-weight: 600;
+        }
+        
+        .prize-pool {
+            font-size: 1.5rem;
+            color: #ffd700;
+            font-weight: 700;
+        }
+        
+        /* Загрузка игры */
+        .download-content {
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+        
+        .platform {
+            background-color: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .platform:hover {
+            transform: scale(1.05);
+            border: 1px solid #d1363a;
+        }
+        
+        .platform i {
+            font-size: 3rem;
+            color: #d1363a;
+            margin-bottom: 20px;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #111;
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .social-links a {
+            color: #f0f0f0;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #d1363a;
+        }
+        
+        .copyright {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .tournament-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .prize-pool {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 30px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 80px 20px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+        
+        /* Анимации при прокрутке */
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-dragon"></i>
+            DOTA 2
+        </a>
+        
+        <ul class="nav-links">
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#features">Особенности</a></li>
+            <li><a href="#heroes">Герои</a></li>
+            <li><a href="#tournaments">Турниры</a></li>
+            <li><a href="#download">Скачать</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Герой-секция -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title hidden">Dota 2</h1>
+            <p class="hero-subtitle hidden">Легендарная многопользовательская онлайн-арена сражений. Сражайтесь в эпических битвах вместе с миллионами игроков по всему миру.</p>
+            <div class="hidden">
+                <a href="#download" class="btn">Играть бесплатно</a>
+                <a href="#features" class="btn btn-outline" style="margin-left: 20px;">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Особенности игры -->
+    <section id="features" style="background-color: #111;">
+        <h2 class="section-title hidden">Особенности игры</h2>
+        <p class="section-subtitle hidden">Dota 2 предлагает уникальный игровой опыт с глубокой стратегией, разнообразными героями и постоянными обновлениями.</p>
+        
+        <div class="features-container">
+            <div class="feature-card hidden">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="feature-title">5 на 5 сражения</h3>
+                <p>Объединяйтесь с товарищами по команде, чтобы уничтожить вражескую древнюю крепость. Только слаженная командная работа приведет к победе.</p>
+            </div>
+            
+            <div class="feature-card hidden">
+                <div class="feature-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3 class="feature-title">Более 120 героев</h3>
+                <p>Выбирайте из постоянно растущего списка уникальных героев, каждый со своими способностями и стилем игры. Найдите своего фаворита!</p>
+            </div>
+            
+            <div class="feature-card hidden">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3 class="feature-title">Регулярные обновления</h3>
+                <p>Игра постоянно развивается с новыми героями, предметами, механиками и событиями. Каждый сезон приносит что-то новое.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Популярные герои -->
+    <section id="heroes" style="background-color: #0c0c0c;">
+        <h2 class="section-title hidden">Популярные герои</h2>
+        <p class="section-subtitle hidden">Встречайте самых популярных и могущественных героев Dota 2. Каждый из них обладает уникальными способностями и ролью в игре.</p>
+        
+        <div class="heroes-container">
+            <div class="hero-card hidden">
+                <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');"></div>
+                <div class="hero-info">
+                    <h3 class="hero-name">Pudge</h3>
+                    <span class="hero-role">Инициатор / Контроль</span>
+                    <p>Легендарный мясник с умением зацеплять врагов своим крюком. Страшный противник на любой линии.</p>
+                </div>
+            </div>
+            
+            <div class="hero-card hidden">
+                <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80');"></div>
+                <div class="hero-info">
+                    <h3 class="hero-name">Invoker</h3>
+                    <span class="hero-role">Маг / Нукер</span>
+                    <p>Мастер стихий с доступом к 10 различным заклинаниям. Один из самых сложных и мощных героев в игре.</p>
+                </div>
+            </div>
+            
+            <div class="hero-card hidden">
+                <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');"></div>
+                <div class="hero-info">
+                    <h3 class="hero-name">Juggernaut</h3>
+                    <span class="hero-role">Керри / Пушер</span>
+                    <p>Свирепый воин, неуязвимый во время своего ультимативного умения. Идеален для новичков и профессионалов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Турниры -->
+    <section id="tournaments" style="background-color: #111;">
+        <h2 class="section-title hidden">Киберспортивные турниры</h2>
+        <p class="section-subtitle hidden">Dota 2 имеет одну из самых больших киберспортивных сцен в мире с турнирами на многомиллионные призовые фонды.</p>
+        
+        <div class="tournaments-container">
+            <div class="tournament-card hidden">
+                <div class="tournament-info">
+                    <h3>The International 2023</h3>
+                    <p class="tournament-date">Октябрь 2023 | Сиэтл, США</p>
+                    <p>Крупнейший турнир года по Dota 2 с рекордным призовым фондом.</p>
+                </div>
+                <div class="prize-pool">$40,000,000</div>
+            </div>
+            
+            <div class="tournament-card hidden">
+                <div class="tournament-info">
+                    <h3>EPIC League 2023</h3>
+                    <p class="tournament-date">Август 2023 | Онлайн</p>
+                    <p>Престижный онлайн-турнир с участием лучших команд мира.</p>
+                </div>
+                <div class="prize-pool">$500,000</div>
+            </div>
+            
+            <div class="tournament-card hidden">
+                <div class="tournament-info">
+                    <h3>Dota Pro Circuit 2023</h3>
+                    <p class="tournament-date">Май - Сентябрь 2023 | Разные локации</p>
+                    <p>Сезонные турниры, определяющие участников The International.</p>
+                </div>
+                <div class="prize-pool">$2,800,000</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Скачать игру -->
+    <section id="download" style="background-color: #0c0c0c;">
+        <div class="download-content">
+            <h2 class="section-title hidden">Начни играть бесплатно</h2>
+            <p class="section-subtitle hidden">Присоединяйтесь к миллионам игроков по всему миру. Скачайте Dota 2 совершенно бесплатно и начните свой путь к победе уже сегодня!</p>
+            
+            <div class="platforms">
+                <div class="platform hidden">
+                    <i class="fab fa-windows"></i>
+                    <h3>Windows</h3>
+                    <p>Скачать для Windows</p>
+                </div>
+                
+                <div class="platform hidden">
+                    <i class="fab fa-linux"></i>
+                    <h3>Linux</h3>
+                    <p>Скачать для Linux</p>
+                </div>
+                
+                <div class="platform hidden">
+                    <i class="fab fa-steam"></i>
+                    <h3>Steam</h3>
+                    <p>Через Steam</p>
+                </div>
+            </div>
+            
+            <div class="hidden">
+                <a href="#" class="btn">Скачать Dota 2</a>
+                <p style="margin-top: 30px; color: #aaa; font-size: 0.9rem;">Размер: около 30 ГБ. Требуется учетная запись Steam.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Футер -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-steam"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-reddit"></i></a>
+        </div>
+        
+        <p class="copyright">© 2023 Dota 2 и логотип Dota являются товарными знаками и/или зарегистрированными товарными знаками Valve Corporation. Все права защищены.</p>
+    </footer>
+    
+    <script>
+        // Анимация появления элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+        
+        // Находим все элементы с классом hidden и добавляем наблюдатель
+        document.querySelectorAll('.hidden').forEach((el) => observer.observe(el));
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Эффект для навигации при прокрутке
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.backgroundColor = 'rgba(12, 12, 12, 0.98)';
+                nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                nav.style.backgroundColor = 'rgba(12, 12, 12, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+        
+        // Добавляем случайную задержку для анимации карточек
+        document.querySelectorAll('.hidden').forEach((el, index) => {
+            el.style.transitionDelay = `${(index % 5) * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
